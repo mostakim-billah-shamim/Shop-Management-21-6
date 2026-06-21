@@ -10,12 +10,13 @@
 {% block body %}
 
 <div class="mb-5 text-center">
-    <h1>Ordered List by {{request.user}}</h1>
-    <table class="table align-middle">
+    <h1>Ordered List</h1>
+    <table class="table align-middle" border="1">
         <thead>
             <tr>
                 
                 <th>Order ID</th>
+                <th>Ordered by</th>
                 <th>Name</th>
                 <th>Image</th>
                 <th>Category</th>
@@ -34,6 +35,7 @@
             <tr>
                 
                 <td>{{i.id}}</td>
+                <td>{{i.user.username}}</td>
                 <td>{{i.product.name}}</td>
                 <td>
                     <img src="{{i.product.image.url}}" width="150px" height="200px">

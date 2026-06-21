@@ -151,7 +151,10 @@ def ViewProduct(request,id):
 
 
 def OrderList(request):
-    data = OrderModel.objects.filter(user=request.user)
+    if request.user.user_type == 'admin':
+        data = OrderModel.objects.all()
+    else:
+        data = OrderModel.objects.filter(user=request.user)
     cont = {'data': data}
     return render(request, 'pages/orderlist.html', cont)
 
